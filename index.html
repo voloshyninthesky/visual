@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Audio-reactive 3D visuals built with Three.js — microphone-driven." />
+  <title>AudioViz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Click-to-start splash (required by browser audio policy) -->
+  <div id="splash" class="splash visible">
+    <button id="startBtn" class="start-btn">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23"/>
+        <line x1="8" y1="23" x2="16" y2="23"/>
+      </svg>
+      <span>Tap to start</span>
+    </button>
+  </div>
+
+  <!-- Floating "+" menu for template switching -->
+  <div id="fab" class="fab">
+    <button id="fabToggle" class="fab-toggle" title="Switch visual">
+      <svg class="fab-icon-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      <svg class="fab-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div id="fabMenu" class="fab-menu">
+      <button class="fab-item active" data-template="dvd">
+        <span class="fab-item-icon">📀</span>
+        <span class="fab-item-label">DVD Bounce</span>
+      </button>
+      <button class="fab-item" data-template="bars">
+        <span class="fab-item-icon">📊</span>
+        <span class="fab-item-label">Frequency Bars</span>
+      </button>
+      <button class="fab-item" data-template="sphere">
+        <span class="fab-item-icon">🔮</span>
+        <span class="fab-item-label">Reactive Sphere</span>
+      </button>
+      <button class="fab-item" data-template="particles">
+        <span class="fab-item-icon">✨</span>
+        <span class="fab-item-label">Particle Storm</span>
+      </button>
+      <button class="fab-item" data-template="tunnel">
+        <span class="fab-item-icon">🌀</span>
+        <span class="fab-item-label">Warp Tunnel</span>
+      </button>
+      <button class="fab-item" data-template="terrain">
+        <span class="fab-item-icon">🏔️</span>
+        <span class="fab-item-label">Wave Terrain</span>
+      </button>
+      <button class="fab-item" data-template="doomer">
+        <span class="fab-item-icon">🏢</span>
+        <span class="fab-item-label">Soviet Doomer</span>
+      </button>
+      <button class="fab-item" data-template="corridor">
+        <span class="fab-item-icon">🚶</span>
+        <span class="fab-item-label">Panelák Corridor</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Current template label (fades in/out on switch) -->
+  <div id="templateToast" class="template-toast"></div>
+
+  <!-- Three.js canvas -->
+  <div id="canvas-container"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
